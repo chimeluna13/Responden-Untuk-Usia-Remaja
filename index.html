@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pendataan Responden</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ffe0ef,#fff6fb);
+    text-align:center;
+    overflow-x:hidden;
+}
+
+.container{
+    max-width:450px;
+    margin:40px auto;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,.1);
+    position:relative;
+    z-index:2;
+}
+
+input,button{
+    width:90%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+button{
+    background:#ff4f81;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.hidden{
+    display:none;
+}
+
+#bar{
+    width:90%;
+    height:10px;
+    background:#eee;
+    margin:20px auto;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+#progress{
+    width:0%;
+    height:100%;
+    background:#ff4f81;
+}
+
+.balloon{
+    position:fixed;
+    bottom:-100px;
+    width:30px;
+    height:40px;
+    border-radius:50% 50% 45% 45%;
+}
+
+.balloon::after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:25px;
+    background:#999;
+    left:50%;
+    top:38px;
+}
+
+@keyframes float{
+    0%{transform:translateY(0) translateX(0);}
+    25%{transform:translateY(-25vh) translateX(15px);}
+    50%{transform:translateY(-50vh) translateX(-15px);}
+    75%{transform:translateY(-75vh) translateX(10px);}
+    100%{transform:translateY(-120vh) translateX(-10px);}
+}
+
+@keyframes heartFall{
+    from{transform:translateY(-20px) rotate(0deg);}
+    to{transform:translateY(110vh) rotate(360deg);}
+}
+
+.noBtn{
+    background:#999;
+    width:auto;
+    padding:6px 10px;
+    margin:4px;
+}
+
+.chatBubble{
+    background:#dcf8c6;
+    padding:10px;
+    border-radius:12px;
+    width:fit-content;
+    margin:10px auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="formPage">
+
+<h2>📋 Form Pendataan Responden</h2>
+
+<input id="nama" placeholder="Nama">
+
+<input id="tanggal" type="date">
+
+<input id="kota" placeholder="Kota Asal">
+
+<button onclick="kirim()">
+Kirim Data
+</button>
+
+</div>
+
+<div id="loadingPage" class="hidden">
+
+<h2>⏳ Memproses Data</h2>
+
+<p id="status">
+Mengirim data...
+</p>
+
+<div id="bar">
+<div id="progress"></div>
+</div>
+
+</div>
+
+<div id="surprisePage" class="hidden">
+
+<h2 id="typed"></h2>
+
+<div id="gift" class="hidden">
+
+<h2>🎂 HAPPY BIRTHDAY INTAN 🎂</h2>
+
+<p>
+Surpriseee 🤗<br><br>
+
+Yeay, akhirnya nambah tua lagi 😭<br><br>
+
+Selamat ulang tahun Intan 🌷✨<br>
+
+Semoga selalu sehat, happy,
+dan dikelilingi orang baik.<br><br>
+
+Makasih udah jadi temen yang baik selama ini.
+Jangan kebanyakan sedih,
+dan jangan lupa istirahat juga 😌<br><br>
+
+— Devina 💖
+</p>
+
+<div id="question" class="hidden">
+
+<h3>🥺 kamu kangen aku ga?</h3>
+
+<button onclick="yes()">
+Iya 💖
+</button>
+
+<div id="noContainer">
+
+<button
+class="noBtn"
+onclick="splitNo()">
+
+Engga 😭
+
+</button>
+
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+<script>
+
+let splitLevel = 1;
+
+function kirim(){
+
+    let nama=document.getElementById("nama").value;
+    let tanggal=document.getElementById("tanggal").value;
+    let kota=document.getElementById("kota").value;
+
+    if(!nama || !tanggal || !kota){
+        alert("Isi dulu ya 😊");
+        return;
+    }
+
+    alert("✔ Data diterima...");
+
+    startLoading();
+}
+
+function startLoading(){
+
+    document.getElementById("formPage")
+    .classList.add("hidden");
+
+    document.getElementById("loadingPage")
+    .classList.remove("hidden");
+
+    let p=0;
+
+    let progress=
+    document.getElementById("progress");
+
+    let status=
+    document.getElementById("status");
+
+    let timer=setInterval(()=>{
+
+        p+=2;
+
+        progress.style.width=p+"%";
+
+        if(p<40){
+
+            status.innerText=
+            "Mengirim data...";
+
+        }else if(p<70){
+
+            status.innerText=
+            "Memeriksa data...";
+
+        }else{
+
+            status.innerText=
+            "Menemukan sesuatu spesial...";
+        }
+
+        if(p>=100){
+
+            clearInterval(timer);
+
+            showSurprise();
+        }
+
+    },30);
+}
+
+function showSurprise(){
+
+    document.getElementById("loadingPage")
+    .classList.add("hidden");
+
+    document.getElementById("surprisePage")
+    .classList.remove("hidden");
+
+    typeText();
+
+    createEffects();
+
+    setTimeout(()=>{
+
+        document.getElementById("gift")
+        .classList.remove("hidden");
+
+        document.getElementById("question")
+        .classList.remove("hidden");
+
+    },1200);
+}
+
+let text=
+"Haii Intan... 💖 ada sesuatu buat kamu";
+
+let idx=0;
+
+function typeText(){
+
+    let el=
+    document.getElementById("typed");
+
+    let t=setInterval(()=>{
+
+        el.innerHTML += text[idx] || "";
+
+        idx++;
+
+        if(idx>text.length){
+
+            clearInterval(t);
+        }
+
+    },60);
+}
+
+function yes(){
+
+    document.getElementById("question")
+    .classList.add("hidden");
+
+    let header=
+    document.createElement("div");
+
+    header.innerHTML=
+    "<b>Devina 💬 Intan</b>";
+
+    header.style.color="#ff4f81";
+    header.style.marginTop="15px";
+
+    let bubble=
+    document.createElement("div");
+
+    bubble.className="chatBubble";
+
+    bubble.innerText=
+    "oke aku otw 🎂";
+
+    document.getElementById("gift")
+    .appendChild(header);
+
+    document.getElementById("gift")
+    .appendChild(bubble);
+}
+
+function splitNo(){
+
+    if(splitLevel>=16){
+
+        document.getElementById("noContainer")
+        .innerHTML="";
+
+        return;
+    }
+
+    splitLevel*=2;
+
+    let container=
+    document.getElementById("noContainer");
+
+    container.innerHTML="";
+
+    let size=
+    Math.max(6,14-Math.log2(splitLevel));
+
+    for(let i=0;i<splitLevel;i++){
+
+        let b=
+        document.createElement("button");
+
+        b.className="noBtn";
+
+        b.innerText="Engga 😭";
+
+        b.style.fontSize=size+"px";
+
+        b.onclick=splitNo;
+
+        container.appendChild(b);
+    }
+}
+
+function createEffects(){
+
+    createBalloons();
+
+    createHeartRain();
+}
+
+function createBalloons(){
+
+    setInterval(()=>{
+
+        let b=document.createElement("div");
+
+        b.className="balloon";
+
+        b.style.left=
+        Math.random()*100+"vw";
+
+        b.style.background=
+        "hsl("+Math.random()*360+",70%,60%)";
+
+        b.style.animation=
+        "float 8s linear forwards";
+
+        document.body.appendChild(b);
+
+        setTimeout(()=>{
+            b.remove();
+        },8500);
+
+    },800);
+
+}
+
+function createHeartRain(){
+
+    setInterval(()=>{
+
+        let h=document.createElement("div");
+
+        h.className="heart";
+
+        h.innerHTML="💖";
+
+        h.style.position="fixed";
+
+        h.style.top="-20px";
+
+        h.style.left=
+        Math.random()*100+"vw";
+
+        h.style.fontSize=
+        (16+Math.random()*10)+"px";
+
+        let duration=
+        5+Math.random()*4;
+
+        h.style.animation=
+        `heartFall ${duration}s linear forwards`;
+
+        h.style.pointerEvents="none";
+
+        document.body.appendChild(h);
+
+        setTimeout(()=>{
+            h.remove();
+        },duration*1000);
+
+    },300);
+
+}
+
+</script>
+
+</body>
+</html>
